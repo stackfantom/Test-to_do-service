@@ -1,0 +1,22 @@
+# Telegram bot
+aiogram
+
+# Async HTTP requests (если используем для запросов к backend)
+httpx
+aiohttp
+
+# PostgreSQL async driver
+asyncpg
+
+# Для шифрования токенов
+cryptography
+
+# Управление переменными окружения
+python-dotenv
+
+# Логирование
+loguru
+
+# (Optional) для тестирования pull-endpoint через FastAPI
+fastapi
+uvicorn
