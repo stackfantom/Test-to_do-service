@@ -21,7 +21,7 @@
 
 1. Клонируйте репозиторий:
 ```bash
-git clone <repository-url>
+git clone https://github.com/stackfantom/Test-to_do-service.git
 cd todo-service
 ```
 
