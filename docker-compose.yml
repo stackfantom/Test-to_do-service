@@ -51,6 +51,10 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_BACKEND_URL: ${VITE_BACKEND_URL}
+        VITE_BOT_SERVER: ${VITE_BOT_SERVER}
+        VITE_BOT_URL: ${VITE_BOT_URL}
     env_file:
       - .env
     depends_on:

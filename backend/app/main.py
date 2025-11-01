@@ -1,3 +1,6 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from models import Base
@@ -9,25 +12,26 @@ from settings_routes import router as settings_router
 
 from middleware import SecurityMiddleware 
 
+load_dotenv()
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Todo Service API")
 
+frontend_url = os.getenv("FRONTEND_URL")
+
 # -----------------------------
 # CORS
 # -----------------------------
-origins = [
-    "http://localhost:5173", 
-    "http://127.0.0.1:5173"
-]
+origins = [frontend_url] if frontend_url else []
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=True,  
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"], 
+    allow_headers=["Authorization", "Content-Type"], 
 )
+
 
 # -----------------------------
 # Security middleware

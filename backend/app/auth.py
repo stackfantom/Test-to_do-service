@@ -129,6 +129,19 @@ def telegram_login(req: ConfirmTelegramTokenRequest, db: Session = Depends(get_d
     return {"user_id": user.id, "username": user.username, "access_token": access_token.token}
 
 
+@router.get("/telegram-token/{telegram_id}")
+def get_telegram_token(telegram_id: int, db: Session = Depends(get_db)):
+    """
+    Возвращает постоянный access_token пользователя по telegram_id.
+    Если пользователя нет — создаёт нового.
+    """
+    user = get_user_by_telegram(db, telegram_id)
+    if not user:
+        user = create_user(db, telegram_id=telegram_id)
+
+    token = create_auth_token(db, user.id, permanent=True)
+    return {"user_id": user.id, "telegram_id": telegram_id, "access_token": token.token}
+
 # -----------------------------
 # Telegram Link (опционально)
 # -----------------------------
